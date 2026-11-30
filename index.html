@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Miroir magique · Le miroir qui vous reconnaît, rien qu'à vous</title>
+    <meta name="description" content="Le Miroir magique reconnaît chaque membre du foyer et lui affiche sa journée, sans enregistrer de photo." />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content="Miroir magique" />
+    <meta property="og:description" content="Miroir, mon beau miroir, dis-moi ce qui m'attend aujourd'hui. Rien à toucher. Rien qu'à vous. Rien n'est enregistré." />
+    <meta property="og:type" content="website" />
+    <script>
+      // Applique le thème choisi avant l'affichage, pour éviter un flash
+      try {
+        var t = localStorage.getItem("miroir-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/png" href="/logo.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
